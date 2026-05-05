@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tienda Online</title>
+    <link rel="stylesheet" href="CSS/style.css">
 </head>
 <body>
     <header>
@@ -13,7 +14,8 @@
             <a href="index.php">Inicio</a>
             <a href="php/catalogo.php">Catalogo</a>
             <?php if (isset($_SESSION['usuario'])){ ?>
-                <li><a href="php/cerrarsesion.php">Cerrar Sesión</a></li>
+                <a href="php/carrito.php">Carrito</a>
+                <a href="php/cerrarsesion.php" class="logout-btn">Cerrar Sesión</a>
             <?php } ?>
         </nav>
     </header>
@@ -31,13 +33,14 @@
             <form action="php/iniciosesion.php" method="POST">
                 <label for="username">Usuario:</label>
                 <input type="text" id="username" name="username" required>
-                <br>
                 <label for="password">Contraseña:</label>
                 <input type="password" id="password" name="password" required>
-                <br>
                 <button type="submit">Iniciar Sesión</button>
             </form>
         <?php
+            if(isset($_GET["error"])){
+                echo "<p style='color: red;'>Usuario o contraseña incorrectos.</p>";
+            }
         }
         ?>
     </main>
